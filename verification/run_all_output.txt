@@ -1,0 +1,32 @@
+== check_definitions.py
+rank and crank match the Dyson and Andrews-Garvan generating functions for n <= 30.
+Identity (8): the marked generating function for L <= l checks for l <= 11, n <= 20.
+Reductions (23) and (34): 4074 (n, a, l, r, c) / (n, a, l, k) classes match the geometric-vector counts for n <= 22; O = 0 gives R - C = -K.
+   (0 s)
+
+== check_formulas.py
+All closed-form limits check: F and f; logistic marginals; Var pi^2/3, Cov pi^2/6; P(RC>0) = 2/3; E|R-C| = 2 log 2; Gamma(2+s)/(1+s+t); the A0*g2 and Gaussian integrals combine to kappa0*f; Sigma(u) entries; the diagonal integral and H_t; 4/9; eps_A, M_A; (19).
+   (1 s)
+
+== check_saddle.py
+(13): p(n) r^n/P(r) / (kappa0 beta^1.5) = 0.96141, 0.98771, 0.99449, 0.99725 for n = 100, 1000, 5000, 20000.
+  beta = 0.05: |E e^(iv(beta N - log 1/beta)) - Gamma(2 - iv)| = 3.15e-02 (v = 2)
+  beta = 0.01: |E e^(iv(beta N - log 1/beta)) - Gamma(2 - iv)| = 6.20e-03 (v = 2)
+  beta = 0.002: |E e^(iv(beta N - log 1/beta)) - Gamma(2 - iv)| = 1.24e-03 (v = 2)
+Riemann sums at beta = 1e-3: v(u), b(u), V = pi^2/3 reproduced; (mu_W - n) * beta = -1.499.
+  Lemma 2.2, beta = 0.02: |beta^-s H(r) - limit| = 1.97e-03
+  Lemma 2.2, beta = 0.005: |beta^-s H(r) - limit| = 5.78e-04
+  Lemma 2.2, beta = 0.001: |beta^-s H(r) - limit| = 1.41e-04
+Lemma 2.4: beta E T_j = h(beta j) + O(beta) at beta = 1e-3.
+   (1 s)
+
+== check_exact_counts.py
+    n  J00/asym Thm1.1 err  H0/asym Thm1.2 err   F err  Cov/n   Corr  P(RC>0)  E|R-C| P(C>0|R=C)  H0 err
+   50    0.9424     0.0678   1.0012     0.0671  0.0399  1.130  0.601   0.6407  0.9028     0.3330  0.1114
+  100    0.9592     0.0434   1.0007     0.0453  0.0259  1.082  0.564   0.6471  0.9445     0.3690  0.0762
+  200    0.9702     0.0202   1.0030     0.0313  0.0249  1.048  0.539   0.6522  0.9698     0.3942  0.0503
+  300    0.9753     0.0087   1.0046     0.0229  0.0172  1.033  0.529   0.6546  0.9794     0.4051  0.0393
+Limits: J00/asym -> 1, errors -> 0, Cov/n -> 1, Corr -> 1/2, P(RC>0) -> 2/3, E|R-C| ratio -> 1, P(C>0|R=C) -> 4/9. Every error decreases from the first to the last n.
+   (135 s)
+
+All checks passed.

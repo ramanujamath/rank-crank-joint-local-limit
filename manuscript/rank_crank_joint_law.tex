@@ -1,0 +1,632 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dto}{\xrightarrow{\ d\ }}
+\newcommand{\pto}{\xrightarrow{\ \P\ }}
+\newcommand{\Rlim}{\mathsf R}
+\newcommand{\Clim}{\mathsf C}
+\newcommand{\Cs}{C_*}
+\newcommand{\cs}{c_*}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+
+\title[Joint local limits of rank and crank]{Joint local limits and coincidences of partition rank and crank}
+
+\author{}
+
+\subjclass[2020]{11P82 (primary); 05A17, 60F05 (secondary)}
+\keywords{integer partitions, rank, crank, local limit theorem, joint distribution}
+\date{November 28, 2026}
+
+\begin{document}
+
+\begin{abstract}
+The rank and the crank are two statistics of integer partitions, introduced to explain Ramanujan's congruences for the partition function. Each of them, suitably scaled, is known to have a logistic limit distribution. We study them \emph{together}, evaluated on the same uniformly random partition of~$n$. After multiplying both by $\beta=\pi/\sqrt{6n}$, we prove a local limit theorem: the probability of any particular pair of values is asymptotic to $\beta^2 f$, uniformly on compact sets, where $f(x,y)=2e^{-x-y}(1+e^{-x}+e^{-y})^{-3}$. In particular, the number of partitions of $n$ with any fixed rank $r$ and crank $c$ is asymptotic to $\pi^2p(n)/(81n)$, where $p(n)$ is the number of partitions of~$n$. A bound on point probabilities that holds uniformly in the number of parts equal to one controls the tails along the lines on which rank minus crank is constant. From this we obtain a local limit theorem for the difference: for every fixed integer $k$, the number of partitions with rank minus crank equal to $k$ is asymptotic to $\pi p(n)/(4\sqrt{6n})$. We also find the limiting distribution of the crank given the difference; for example, among partitions whose rank equals their crank, the proportion with positive rank tends to $4/9$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{Rank and crank}
+A \emph{partition} of a positive integer $n$ is a finite list of positive integers (its \emph{parts}) in weakly decreasing order with sum $n$. We write $\lambda\vdash n$, and $|\lambda|$ for the sum of the parts. Let $p(n)$ be the number of partitions of $n$, let $\P_n$ be the uniform probability measure on them (each has probability $1/p(n)$), and let $\E_n$ be the corresponding expectation.
+
+For a partition $\lambda=(\lambda_1,\dots,\lambda_K)$ we use:
+\begin{itemize}[leftmargin=2em]
+\item $K$, the number of parts, and $L=\lambda_1$, the largest part;
+\item $O$, the number of parts equal to $1$, and $M_j$, the number of parts equal to $j$;
+\item $T_a=\sum_{j>a}M_j$, the number of parts larger than $a$.
+\end{itemize}
+The \emph{rank} $R$ and the \emph{crank} $C$ are
+\[
+R=L-K,\qquad C=\begin{cases}L,&O=0,\\ T_O-O,&O>0.\end{cases}
+\]
+In words: if there are no ones, the crank is the largest part; otherwise it is the number of parts larger than the number of ones, minus the number of ones. Dyson introduced the rank, and Andrews and Garvan the crank \cite{AndrewsGarvan}, to explain Ramanujan's congruences for $p(n)$. All of $L,K,O,M_j,T_a,R,C$ are functions of $\lambda$.
+
+\subsection{Earlier work}
+The distributions of $R$ and $C$ separately are well understood. Bringmann, Mahlburg and Rhoades \cite[Theorems~1.1 and~1.2]{BMR} found the asymptotics of their moments, and Diaconis, Janson and Rhoades \cite[pp.~551--552]{DJR} showed that both, scaled by $\beta$ below, have the same logistic limit. Bringmann and Dousse \cite[Theorem~1.2]{BringmannDousse} and Dousse and Mertens \cite[Theorem~1.2]{DousseMertens} proved local asymptotic formulas for the crank and the rank respectively, and Zhou \cite[Theorems~1.3 and~1.5]{Zhou} extended them to larger ranges. Chen, Ji and Zang \cite[Theorem~1.5]{CJZ} constructed a rearrangement of partitions that makes the two statistics nearly equal; their result compares the crank of a partition with the rank of a \emph{different} partition. Here we study both statistics on the \emph{same} partition.
+
+Szekeres \cite[Theorem~1 and the corollary on p.~530]{Szekeres} gave a local asymptotic formula for partitions with prescribed largest part and number of parts; in the central range it gives independent Gumbel limits for $L$ and $K$ (the standard Gumbel distribution function is $x\mapsto\exp(-e^{-x})$). Those results do not track the number of ones or the crank. Fristedt \cite{Fristedt} developed the method of representing a random partition by independent part multiplicities and conditioning on the total size, including a local estimate for the conditioning probability \cite[Proposition~4.1 and Lemmas~4.5--4.6]{Fristedt}. Grabner, Knopfmacher and Wagner \cite[Theorem~2.2]{GKW} gave a general coefficient-transfer theorem for partition statistics. We combine these ideas, keeping track of $(L,K,O)$ jointly and of $T_O$, whose cut-off $O$ is itself random.
+
+\subsection{Main results}
+Throughout,
+\[
+\beta=\beta_n=\frac{\pi}{\sqrt{6n}},\qquad J_n(r,c)=\#\{\lambda\vdash n:\ R(\lambda)=r,\ C(\lambda)=c\},
+\]
+where $\#$ denotes the number of elements, and for $x,y\in\R$
+\begin{equation}\label{eq:f}
+f(x,y)=\frac{2e^{-x-y}}{(1+e^{-x}+e^{-y})^3}.
+\end{equation}
+
+\begin{theorem}[Joint local limit]\label{thm:joint}
+For every fixed $A>0$,
+\begin{equation}\label{eq:joint}
+\sup_{\substack{r,c\in\Z\\|\beta r|,|\beta c|\le A}}\Bigl|\frac{J_n(r,c)}{\beta^2p(n)}-f(\beta r,\beta c)\Bigr|\longrightarrow0\qquad(n\to\infty).
+\end{equation}
+In particular, for every fixed pair of integers $r,c$,
+\begin{equation}\label{eq:joint-fixed}
+J_n(r,c)\sim\frac{\pi^2}{81n}\,p(n).
+\end{equation}
+\end{theorem}
+
+To count partitions with a prescribed difference, let
+\[
+\Delta_n(k)=\#\{\lambda\vdash n:\ R(\lambda)-C(\lambda)=k\}=\sum_{c\in\Z}J_n(c+k,c)\qquad(k\in\Z).
+\]
+Theorem~\ref{thm:joint} controls the central part of this sum; the tails need a separate bound.
+
+\begin{theorem}[Local limit for the difference]\label{thm:diff}
+For every fixed $B>0$,
+\begin{equation}\label{eq:diff}
+\sup_{\substack{k\in\Z\\|\beta k|\le B}}\Bigl|\frac{\Delta_n(k)}{\beta p(n)}-\frac{e^{-\beta k}}{(1+e^{-\beta k})^2}\Bigr|\longrightarrow0 .
+\end{equation}
+Consequently, for every fixed integer $k$,
+\begin{equation}\label{eq:diff-fixed}
+\Delta_n(k)\sim\frac{\pi}{4\sqrt{6n}}\,p(n).
+\end{equation}
+With $k=0$, this counts the partitions whose rank equals their crank.
+\end{theorem}
+
+The function $x\mapsto e^{-x}/(1+e^{-x})^2$ is the density of the standard logistic distribution. A \emph{shifted diagonal} is the set of pairs $(r,c)\in\Z^2$ with $r-c=k$ for a fixed $k$. For $t,x\in\R$ put
+\[
+\Lambda_t(x)=1-\Bigl(\frac{1+e^{-t}}{e^x+1+e^{-t}}\Bigr)^2 .
+\]
+
+\begin{corollary}[Conditional law on shifted diagonals]\label{cor:cond}
+For every fixed $B>0$, the events $\{R-C=k\}$ with $|\beta k|\le B$ have positive probability for all large $n$, and
+\begin{equation}\label{eq:cond}
+\sup_{\substack{k\in\Z\\|\beta k|\le B}}\ \sup_{x\in\R}\bigl|\P_n(\beta C\le x\mid R-C=k)-\Lambda_{\beta k}(x)\bigr|\longrightarrow0 .
+\end{equation}
+In particular, if $\beta_nk_n\to t$, then $\P_n(\beta C\le x\mid R-C=k_n)\to\Lambda_t(x)$ for every $x$. On the event $R=C$, the common scaled value has limiting distribution function $\Lambda_0(x)=1-\bigl(\frac{2}{e^x+2}\bigr)^2$, and the proportion of these partitions with positive rank tends to $1-\Lambda_0(0)=4/9$.
+\end{corollary}
+
+\subsection{Outline}
+Section~\ref{sec:weak} identifies the joint distributional limit of $(\beta R,\beta C)$ and draws consequences for moments and signs. Section~\ref{sec:local} proves Theorem~\ref{thm:joint}: an exact formula expresses $\P(R=r,C=c)$ through three linear statistics of independent geometric random variables, and a three-dimensional local limit theorem evaluates it. Section~\ref{sec:diagonal} proves a point-probability bound that does not depend on the number of ones, uses it to control the tails along shifted diagonals, and deduces Theorem~\ref{thm:diff} and Corollary~\ref{cor:cond}. Section~\ref{sec:verification} describes computer checks. The local theorems concern fixed compact sets of scaled values; explicit error terms or growing ranges would require quantitative versions of the Fourier estimates below.
+
+\subsection{Notation}
+Logarithms are natural; $\lfloor x\rfloor$ and $\lceil x\rceil$ are the floor and ceiling; $\1_E$ or $\1\{E\}$ is the indicator of $E$; $i^2=-1$ and $\Re z$ is the real part. We write $u=O(v)$ or $u\ll v$ if $|u|\le A'|v|$ for some constant $A'$ and all large values of the parameter, with subscripts listing what $A'$ may depend on; $u=o(v)$ if $u/v\to0$; $u\sim v$ if $u/v\to1$; and $u\asymp v$ if $u/v$ is bounded above and below by positive constants. Generic positive constants are written $\Cs$ and $\cs$ (to avoid confusion with the crank $C$ and the crank value $c$); they may change from line to line, and their dependencies are stated in each argument. Convergence in distribution and in probability are written $\dto$ and $\pto$. The \emph{characteristic function} of a real random variable $Y$ is $t\mapsto\E e^{itY}$, and similarly for random vectors with a scalar product in the exponent. In the auxiliary product measures below, $\beta$ is any positive parameter tending to zero; whenever $\P_n$ appears, $\beta=\beta_n$.
+
+\section{The joint distributional limit}\label{sec:weak}
+
+An \emph{exponential random variable of rate $1$} has density $e^{-u}$ for $u>0$. Let $X$, $Y$, $Z$ be independent exponential variables of rate~$1$, and define
+\[
+(\Rlim,\Clim)=\Bigl(\log\frac XZ,\ \log\frac XY\Bigr),\qquad F(x,y)=\frac1{1+e^{-x}+e^{-y}}\quad(x,y\in\R).
+\]
+
+\begin{theorem}\label{thm:weak}
+Under $\P_n$, $(\beta R,\beta C)\dto(\Rlim,\Clim)$. Consequently, for all real $x,y$,
+\begin{equation}\label{eq:F}
+\lim_{n\to\infty}\P_n(\beta R\le x,\ \beta C\le y)=F(x,y),
+\end{equation}
+and the limit has density $f$ from \eqref{eq:f}.
+\end{theorem}
+
+We first find the joint limit of $(L,K,O)$. Two of its marginals are known. The $(L,K)$ marginal is contained in Szekeres's local theorem \cite[corollary on p.~530]{Szekeres}. For $(K,O)$, use the \emph{conjugate} partition $\lambda'$, defined by $\lambda'_j=\#\{i:\lambda_i\ge j\}$; then $K=\lambda'_1$ and $O=\lambda'_1-\lambda'_2$. Conjugation is a bijection, and Fristedt's theorem on the largest parts \cite[Theorem~2.5]{Fristedt} gives the limit $(-\log X,-\log(X+Y))$ for the first two parts of $\lambda'$, centred by $\log(1/\beta)$ and multiplied by $\beta$. Hence
+\[
+\bigl(\beta K-\log(1/\beta),\ \beta O\bigr)\dto\Bigl(-\log X,\ \log\frac{X+Y}X\Bigr).
+\]
+The next subsection combines all three coordinates. We keep the number of ones because $\beta C$ turns out to be approximately a function of $\beta O$ (Lemma~\ref{lem:crank}).
+
+\subsection{A marked Euler product}
+For $a,q\in\C$ with $|q|<1$ let $(a;q)_\infty=\prod_{j\ge0}(1-aq^j)$, and let
+\[
+P(q)=\prod_{j\ge1}\frac1{1-q^j}=\sum_{m\ge0}p(m)q^m
+\]
+be the generating function of partitions ($p(0)=1$). We write $[q^n]A(q)$ for the coefficient of $q^n$ in a power series $A$. Marking the number of parts by $z$ and the number of ones by $w$ gives, for an integer $\ell\ge1$ and $|z|,|w|\le1$,
+\begin{equation}\label{eq:marked}
+\sum_{\lambda:\ L(\lambda)\le\ell}q^{|\lambda|}z^{K(\lambda)}w^{O(\lambda)}=\frac1{1-zwq}\prod_{j=2}^\ell\frac1{1-zq^j},
+\end{equation}
+where the empty partition is included with $L=K=O=0$. The gamma function is $\Gamma(u)=\int_0^\infty v^{u-1}e^{-v}\,dv$ for $\Re u>0$.
+
+\begin{lemma}\label{lem:transfer}
+Fix $s,t\in i\R$ and $x\in\R$, and put $\ell=\lfloor(\log(1/\beta)+x)/\beta\rfloor$. Then
+\begin{equation}\label{eq:transfer}
+\E_n\Bigl[e^{-s(\beta K-\log(1/\beta))-t\beta O}\,\1\{L\le\ell\}\Bigr]\longrightarrow e^{-e^{-x}}\,\frac{\Gamma(2+s)}{1+s+t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $r=e^{-\beta}$, $z=e^{-s\beta}$ and $w=e^{-t\beta}$; note $|z|=|w|=1$. The right side of \eqref{eq:marked} equals $P(q)\mathcal H(q)$ with
+\begin{equation}\label{eq:H}
+\mathcal H(q)=\frac{(q;q)_\infty}{(zq;q)_\infty}\cdot\frac{1-zq}{1-zwq}\cdot(zq^{\ell+1};q)_\infty .
+\end{equation}
+The left side of \eqref{eq:transfer} is $\beta^{-s}[q^n]P(q)\mathcal H(q)/p(n)$. We first show
+\begin{equation}\label{eq:coef}
+\frac{[q^n]P(q)\mathcal H(q)}{p(n)}=\mathcal H(r)\bigl(1+o(1)\bigr).
+\end{equation}
+
+\emph{A bound for $P$ on the circle.} For $q=re^{i\theta}$,
+\begin{equation}\label{eq:Pcircle}
+\frac{|P(re^{i\theta})|}{P(r)}\le\exp\Bigl[-\cs\min\Bigl(\frac{\theta^2}{\beta^3},\frac1\beta\Bigr)\Bigr]\qquad(-\pi\le\theta\le\pi)
+\end{equation}
+for an absolute $\cs>0$ and all small $\beta$. To see this, keep only the factors with $\beta^{-1}\le j\le2\beta^{-1}$; by the identity \eqref{eq:modulus} below their moduli are at most $\exp\bigl(-\cs\sum\sin^2(j\theta/2)\bigr)$. With $N=\lfloor\beta^{-1}\rfloor$, one has $\sum_{j=N}^{2N}\sin^2(j\theta/2)\ge\cs N\min(N^2\theta^2,1)$ uniformly on $[-\pi,\pi]$: for $|\theta|\ll N^{-1}$ use $\sin x\asymp x$, for $N|\theta|$ in a compact set away from $0$ use a Riemann sum, and for $|\theta|\gg N^{-1}$ sum the cosine progression.
+
+\emph{Behaviour of $\mathcal H$.} Let $\theta_0=\beta^{3/2}\log(1/\beta)$. For the first factor of $\mathcal H$,
+\[
+\log\frac{(q;q)_\infty}{(zq;q)_\infty}=\sum_{m\ge1}\frac{(z^m-1)q^m}{m(1-q^m)} .
+\]
+Since $|z^m-1|\le\min(2,|s|\beta m)$, this is $O_s(\log(1/\beta))$ on the whole circle, and its derivative in $\theta$ is $O_s(\beta^{-1}\log(1/\beta))$. The middle factor of \eqref{eq:H} is bounded above and below on the circle, by $|1-zq|\le|1-zwq|+|1-w|r$ and $|1-zwq|\ge1-r$ (and the same with numerator and denominator exchanged); its logarithmic derivative is $O_{s,t}(\beta^{-1})$. The last factor is bounded above and below, with logarithmic derivative $O\bigl(\sum_{j>\ell}jr^j/(1-r^j)\bigr)=O_x(\beta^{-1}\log(1/\beta))$. Hence $\beta^{B_0}\le|\mathcal H(re^{i\theta})|\le\beta^{-B_0}$ for some fixed $B_0$ depending on $s,t,x$, and $\mathcal H(re^{i\theta})=\mathcal H(r)(1+o(1))$ uniformly for $|\theta|\le\theta_0$, because $\theta_0\cdot\beta^{-1}\log(1/\beta)\to0$.
+
+\emph{The normalization.} Fristedt's conditioning estimate \cite[Lemma~4.5]{Fristedt} reads, in terms of $\beta$,
+\begin{equation}\label{eq:norm}
+\frac{p(n)r^n}{P(r)}\sim\kappa_0\,\beta^{3/2},\qquad\kappa_0=\frac{\sqrt3}{\pi\sqrt{2\pi}} .
+\end{equation}
+It also follows from the Hardy--Ramanujan formula $p(n)\sim e^{\pi\sqrt{2n/3}}/(4\sqrt3\,n)$ and $P(e^{-\beta})\sim\sqrt{\beta/(2\pi)}\,e^{\pi^2/(6\beta)}$ (both recalled in \cite[p.~1059 and eq.~(1.3)]{GKW}) by substituting $n=\pi^2/(6\beta^2)$. By \eqref{eq:Pcircle}, $\int_{-\pi}^\pi|P(re^{i\theta})|\,d\theta=O(P(r)\beta^{3/2})$, and the part with $|\theta|>\theta_0$ is smaller than any fixed power of $\beta$ times $P(r)$, even after multiplying by $|\mathcal H|\le\beta^{-B_0}$. Cauchy's coefficient formula and \eqref{eq:norm} now give \eqref{eq:coef}.
+
+\emph{Evaluating $\mathcal H(r)$.} For $0<r<1$ and $\Re u>0$ the \emph{$r$-gamma function} is $\Gamma_r(u)=(1-r)^{1-u}(r;r)_\infty/(r^u;r)_\infty$, with $r^u=e^{u\log r}$; it tends to $\Gamma(u)$ as $r\uparrow1$ \cite[\S5.18]{DLMF}. Since $z=r^s$ and $1-r\sim\beta$,
+\[
+\beta^{-s}\frac{(r;r)_\infty}{(r^{1+s};r)_\infty}\cdot\frac{1-r^{1+s}}{1-r^{1+s+t}}\longrightarrow\Gamma(1+s)\frac{1+s}{1+s+t}=\frac{\Gamma(2+s)}{1+s+t}.
+\]
+Finally $\log(zr^{\ell+1};r)_\infty=-\sum_{m\ge1}z^mr^{m(\ell+1)}/(m(1-r^m))$; the $m=1$ term tends to $-e^{-x}$ because $r^\ell=\beta e^{-x}(1+o(1))$, and the other terms contribute $O_x(\beta)$. Multiplying by $\beta^{-s}$ proves \eqref{eq:transfer}.
+\end{proof}
+
+\begin{corollary}\label{cor:LKO}
+Under $\P_n$,
+\begin{equation}\label{eq:LKO}
+\bigl(\beta L-\log(1/\beta),\ \beta K-\log(1/\beta),\ \beta O\bigr)\dto\Bigl(-\log Z,\ -\log X,\ \log\frac{X+Y}X\Bigr).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Put $V=X+Y$ and $U=X/(X+Y)$. The map $(U,V)\mapsto(X,Y)=(UV,(1-U)V)$ has Jacobian $V$, so $(U,V)$ has density $ve^{-v}$ on $(0,1)\times(0,\infty)$: $U$ is uniform on $(0,1)$, $V$ has density $ve^{-v}$, and they are independent. For $s,t$ as in Lemma~\ref{lem:transfer},
+\[
+\E\Bigl[X^s\Bigl(\frac X{X+Y}\Bigr)^t\Bigr]=\E[V^s]\,\E[U^{s+t}]=\frac{\Gamma(2+s)}{1+s+t},
+\]
+and $\P(-\log Z\le x)=e^{-e^{-x}}$. Thus the limit in \eqref{eq:transfer} is the corresponding quantity for the right side of \eqref{eq:LKO}. Taking $s=t=0$ shows that the first coordinate is tight with Gumbel limit; letting $x\to\infty$ identifies the limiting characteristic function of the other two coordinates. Together, these restricted transforms determine every subsequential joint limit.
+\end{proof}
+
+\subsection{Recovering the crank from the number of ones}
+Define, for $u>0$,
+\[
+h(u)=-\log(1-e^{-u}),\qquad g(u)=h(u)-u=-\log(e^u-1),
+\]
+and set $g(0)=0$ (the value is irrelevant). For $\beta>0$ the \emph{Boltzmann measure} $Q_\beta$ on all partitions (including the empty one) is $Q_\beta(\lambda)=e^{-\beta|\lambda|}/P(e^{-\beta})$. Under $Q_\beta$ the multiplicities $M_j$ are independent geometric random variables \cite[Proposition~4.1]{Fristedt}:
+\[
+Q_\beta(M_j=m)=(1-e^{-\beta j})e^{-\beta jm}\qquad(j\ge1,\ m=0,1,\dots).
+\]
+Let $S=\sum_jjM_j=|\lambda|$. All partitions of $n$ have the same $Q_\beta$-probability, so $Q_\beta(\cdot\mid S=n)=\P_n$ \cite[p.~715]{Fristedt}. Fristedt's counting theorems \cite[Theorems~2.9--2.10]{Fristedt} cover cut-offs much larger or much smaller than $\sqrt n$; here $O$ is of order $\sqrt n$, so we need a concentration estimate that is uniform when the cut-off is proportional to $1/\beta$.
+
+\begin{lemma}\label{lem:crank}
+Under $\P_n$, $\beta C-g(\beta O)\pto0$.
+\end{lemma}
+
+\begin{proof}
+Fix $0<a<b<\infty$ and $\delta>0$; constants here may depend on $a,b,\delta$. Uniformly for integers $j$ with $a\le\beta j\le b$, a Riemann sum gives
+\[
+\beta\,\E_{Q_\beta}T_j=\beta\sum_{k>j}\frac1{e^{\beta k}-1}=h(\beta j)+O_a(\beta).
+\]
+Let $\mathcal K_j(v)=\log\E_{Q_\beta}e^{vT_j}$. For $|v|\le a/2$, $\mathcal K_j''(v)=\sum_{k>j}e^{v-\beta k}/(1-e^{v-\beta k})^2\le\Cs/\beta$, since $\beta k>a$ keeps the denominators away from zero. Markov's inequality applied to $e^{\pm v(T_j-\E T_j)}$ with a small fixed $v>0$ gives $Q_\beta(|\beta T_j-h(\beta j)|>\delta)\le2e^{-\cs/\beta}$. A union bound over the $O(\beta^{-1})$ relevant $j$, followed by conditioning on $S=n$ and \eqref{eq:norm} (which shows $Q_\beta(S=n)\asymp\beta^{3/2}$), gives
+\[
+\P_n\Bigl(\max_{a\le\beta j\le b}|\beta T_j-h(\beta j)|>\delta\Bigr)\longrightarrow0 .
+\]
+By Corollary~\ref{cor:LKO}, $\beta O\dto-\log U$, which is exponential of rate $1$, so $\beta O\in[a,b]$ with probability close to $1$ when $a$ is small and $b$ large; in particular $\P_n(O=0)\to0$. On $\{a\le\beta O\le b\}$ we have $C=T_O-O$ and so $\beta C=h(\beta O)-\beta O+o(1)=g(\beta O)+o(1)$ in probability. Let $a\downarrow0$ and $b\uparrow\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weak}]
+By Corollary~\ref{cor:LKO}, $\beta R=\beta L-\beta K\dto\log(X/Z)$. Jointly with Lemma~\ref{lem:crank}, $\beta C\dto g\bigl(\log\frac{X+Y}X\bigr)=\log(X/Y)$. By independence,
+\[
+\P(\Rlim\le x,\Clim\le y)=\P\bigl(Z\ge Xe^{-x},\ Y\ge Xe^{-y}\bigr)=\int_0^\infty e^{-u}e^{-ue^{-x}}e^{-ue^{-y}}\,du=F(x,y),
+\]
+and differentiating in both variables gives $f$.
+\end{proof}
+
+\subsection{Moments and signs}
+The \emph{standard logistic distribution} has distribution function $x\mapsto(1+e^{-x})^{-1}$. Both marginals of $F$ are standard logistic, in agreement with \cite{DJR}. Since $\E X^{iu}=\Gamma(1+iu)$, the joint characteristic function is
+\[
+\E e^{i(u\Rlim+v\Clim)}=\Gamma\bigl(1+i(u+v)\bigr)\Gamma(1-iu)\Gamma(1-iv)\qquad(u,v\in\R).
+\]
+
+\begin{corollary}\label{cor:moments}
+As $n\to\infty$,
+\[
+\Cov_n(R,C)\sim n,\qquad\Corr_n(R,C)\to\tfrac12,\qquad\P_n(RC>0)\to\tfrac23,\qquad\E_n|R-C|\sim\frac{2\sqrt6\log2}{\pi}\sqrt n,
+\]
+and $\beta(R-C)$ converges in distribution to the standard logistic law.
+\end{corollary}
+
+\begin{proof}
+The moment asymptotics of \cite[Theorems~1.1 and~1.2]{BMR} show that every fixed even moment of $\beta R$ and of $\beta C$ is bounded. By H\"older's inequality, $(\beta R)^a(\beta C)^b$ has bounded second moment for fixed $a,b\ge0$, which gives uniform integrability; joint convergence in distribution then implies convergence of all fixed mixed moments. For an exponential $X$, $\Var(\log X)=\pi^2/6$ (the second derivative of $\log\Gamma(1+s)$ at $0$; \cite[\S5.15]{DLMF}), so $\Var\Rlim=\Var\Clim=\pi^2/3$ and $\Cov(\Rlim,\Clim)=\Var(\log X)=\pi^2/6$. With $\beta^2=\pi^2/(6n)$ this gives the covariance and correlation. Both limits are positive exactly when $X$ is the largest of $X,Y,Z$, and both negative exactly when $X$ is the smallest; each has probability $1/3$, and boundaries have probability zero. Finally $\Rlim-\Clim=\log(Y/Z)$ is standard logistic, with $\E|\Rlim-\Clim|=2\int_0^\infty(1+e^t)^{-1}dt=2\log2$; uniform integrability gives the last statement.
+\end{proof}
+
+These are statements about the natural coupling on a single partition. The distributional limit says nothing about the lattice event $R=C$ or about any individual pair of values; that is the task of the next two sections.
+
+\section{The joint local estimate}\label{sec:local}
+
+\subsection{A local limit theorem for three linear statistics}
+Fix $0<a_0<a_1<\infty$. Let $a,\ell$ be positive integers with
+\[
+a_0\le\beta a\le a_1,\qquad\ell\ge\ell_*(\beta),\qquad\ell_*(\beta)=\Bigl\lceil\frac{3\log(1/\beta)}{4\beta}\Bigr\rceil;
+\]
+for small $\beta$ this forces $\ell>a$. Put $q=e^{-\beta}$ and let $(G_j)_{j\ge2}$ be independent with
+\[
+\P(G_j=m)=(1-q^j)q^{jm}\qquad(m=0,1,\dots).
+\]
+We write $\P_{\beta,a,\ell}$ for the law of $(G_2,\dots,G_\ell)$; the subscript $a$ only records the cut-off in the statistics
+\[
+N_\ell=\sum_{j=2}^\ell G_j,\qquad D_{a,\ell}=\sum_{j=a+1}^\ell G_j,\qquad W_\ell=\sum_{j=2}^\ell jG_j .
+\]
+Let $\mu_D=\E D_{a,\ell}$ and $\mu_W=\E W_\ell$. For $u>0$ define $\rho(x)=e^x/(e^x-1)^2$ and
+\[
+v(u)=\frac1{e^u-1},\qquad b(u)=\frac u{e^u-1}-\log(1-e^{-u}),\qquad\nu=\frac{\pi^2}3,\qquad\Sigma(u)=\begin{pmatrix}v(u)&b(u)\\ b(u)&\nu\end{pmatrix}.
+\]
+Integration by parts gives $v(u)=\int_u^\infty\rho$, $b(u)=\int_u^\infty x\rho(x)\,dx$ and $\nu=\int_0^\infty x^2\rho(x)\,dx$, so
+\[
+\Sigma(u)=\int_0^\infty\begin{pmatrix}\1_{\{x>u\}}\\ x\end{pmatrix}\begin{pmatrix}\1_{\{x>u\}}&x\end{pmatrix}\rho(x)\,dx .
+\]
+Since $\int(s\1_{\{x>u\}}+tx)^2\rho(x)\,dx>0$ for $(s,t)\ne(0,0)$, $\Sigma(u)$ is positive definite. Let $\varphi_u$ be the centred normal density on $\R^2$ with covariance matrix $\Sigma(u)$:
+\[
+\varphi_u(z,w)=\frac{\exp\bigl(-\frac12(z,w)\Sigma(u)^{-1}(z,w)^{\mathsf T}\bigr)}{2\pi\sqrt{\det\Sigma(u)}} .
+\]
+Finally put
+\[
+g_2(w)=e^{-2w-e^{-w}},\qquad\kappa_0=\frac1{\sqrt{2\pi\nu}}=\frac{\sqrt3}{\pi\sqrt{2\pi}} ;
+\]
+$g_2$ is the density of $-\log V$ where $V$ has density $te^{-t}$ on $(0,\infty)$. (This $\kappa_0$ is the constant in \eqref{eq:norm}.)
+
+\begin{lemma}\label{lem:LLT}
+Put $x_\ell=\beta\ell-\log(1/\beta)$. As $\beta\downarrow0$, uniformly for $a_0\le\beta a\le a_1$ and $x_\ell$ in any fixed compact interval,
+\begin{equation}\label{eq:LLT}
+\sup_{k,t,s\in\Z}\Bigl|\beta^{-3}\P_{\beta,a,\ell}(N_\ell=k,\ D_{a,\ell}=t,\ W_\ell=s)-g_2\bigl(\beta k-\log\tfrac1\beta\bigr)\varphi_{\beta a}\bigl(\sqrt\beta(t-\mu_D),\ \beta^{3/2}(s-\mu_W)\bigr)\Bigr|\to0 .
+\end{equation}
+Moreover, for each fixed $D_0>0$ there are $\Cs,\cs>0$, depending only on $a_0,a_1,D_0$, such that for all small $\beta$
+\begin{equation}\label{eq:LLTbound}
+\P_{\beta,a,\ell}(N_\ell=k,\ D_{a,\ell}=t,\ W_\ell=s)\le\Cs\,\beta^3e^{-\cs\beta(t-\mu_D)^2}
+\end{equation}
+whenever $a_0\le\beta a\le a_1$, $\ell\ge\ell_*(\beta)$, $|t-\mu_D|\le D_0/\beta$, and $k,s\in\Z$.
+\end{lemma}
+
+\begin{proof}
+The proof has three steps: convergence of the scaled variables, a bound for Fourier inversion, and an exponential tilt. Constants depend only on $a_0,a_1$ unless stated.
+
+\emph{Step 1: convergence in distribution.} Let $\Upsilon$ have density $g_2$; its characteristic function is $\E e^{iv\Upsilon}=\Gamma(2-iv)$. For the untruncated sum, the $q$-gamma function gives the exact formula
+\[
+\E\exp\Bigl(iv\bigl(\beta\textstyle\sum_{j\ge2}G_j-\log\frac1\beta\bigr)\Bigr)=\Bigl(\frac\beta{1-q}\Bigr)^{iv}\Gamma_q(2-iv)\longrightarrow\Gamma(2-iv),
+\]
+so $\beta N_\ell-\log(1/\beta)\dto\Upsilon$; truncating at $\ell\ge\ell_*(\beta)$ changes the scaled sum by an amount tending to zero in mean. Since $\Var G_j=\rho(\beta j)$, Riemann sums give, uniformly for $u=\beta a\in[a_0,a_1]$ and $\ell\ge\ell_*(\beta)$,
+\[
+\beta\Var D_{a,\ell}\to v(u),\qquad\beta^2\Cov(D_{a,\ell},W_\ell)\to b(u),\qquad\beta^3\Var W_\ell\to\nu .
+\]
+For any fixed linear combination of $\sqrt\beta(D_{a,\ell}-\mu_D)$ and $\beta^{3/2}(W_\ell-\mu_W)$, the sum of the third absolute central moments of the independent summands is $O(\sqrt\beta)$: indeed $\E|G_j-\E G_j|^3\le\Cs q^j/(1-q^j)^3$, whose sum over $j>a$ is $O(\beta^{-1})$, while after multiplication by $j^3$ the sum over $j\ge2$ is $O(\beta^{-4})$. So these two scaled variables converge to the centred normal law with covariance $\Sigma(u)$. The normal limit is independent of $\Upsilon$: split the indices at $m=\lfloor\beta^{-1/2}\rfloor$; the indices $j>m$ contribute $O(m^{-1}+\beta)$ to the variance of $\beta N_\ell$, the indices $j\le m$ contribute $O(\beta m)$ to the variance of $\beta^{3/2}W_\ell$, and $D_{a,\ell}$ only uses indices above $m$. Hence the scaled joint characteristic function converges to
+\begin{equation}\label{eq:cflimit}
+\Gamma(2-iv)\exp\bigl[-\tfrac12(z,w)\Sigma(u)(z,w)^{\mathsf T}\bigr].
+\end{equation}
+
+\emph{Step 2: Fourier inversion.} For $0<\zeta<1$ and $\omega\in\R$,
+\begin{equation}\label{eq:modulus}
+\Bigl|\frac{1-\zeta}{1-\zeta e^{i\omega}}\Bigr|=\Bigl(1+\frac{4\zeta}{(1-\zeta)^2}\sin^2\frac\omega2\Bigr)^{-1/2}.
+\end{equation}
+The characteristic function of $(N_\ell,D_{a,\ell},W_\ell)$ is
+\[
+\Phi(\alpha,\eta,\theta)=\prod_{j=2}^\ell\frac{1-q^j}{1-q^je^{i(\alpha+\eta\1\{j>a\}+j\theta)}},
+\]
+with all three frequencies in $[-\pi,\pi]$ (endpoints identified). Keep only the factors with indices in
+\[
+I_-=\Bigl[\frac{a_0}{4\beta},\frac{a_0}{2\beta}\Bigr]\cap\Z\ (\text{below }a),\qquad I_+=\Bigl[\frac{a_1+1}\beta,\frac{a_1+2}\beta\Bigr]\cap\Z\ (\text{above }a).
+\]
+On these intervals $q^j$ stays away from $0$ and $1$, so by \eqref{eq:modulus} their contribution is at most
+\begin{equation}\label{eq:twointervals}
+\exp\Bigl[-\cs\sum_{j\in I_-}\sin^2\frac{\alpha+j\theta}2-\cs\sum_{j\in I_+}\sin^2\frac{\alpha+\eta+j\theta}2\Bigr].
+\end{equation}
+For a small fixed $\delta>0$, in the region $|\alpha|,|\eta|\le\delta$, $|\theta|\le\delta\beta$, this is at most
+\begin{equation}\label{eq:quadratic}
+\exp\Bigl[-\cs\Bigl(\frac{\alpha^2+\eta^2}\beta+\frac{\theta^2}{\beta^3}\Bigr)\Bigr],
+\end{equation}
+because the phases are small and the sum of their squares is $\beta^{-1}$ times a positive definite quadratic form in $(\alpha,\eta,\theta/\beta)$ (its limit is $\int(\alpha+x\theta/\beta)^2+\int(\alpha+\eta+x\theta/\beta)^2$ over two intervals of positive length). Outside this region \eqref{eq:twointervals} is $O(e^{-\cs/\beta})$. Indeed, if $|\theta|\ge B_1\beta$ for a large fixed $B_1$, summing a cosine progression shows that each sine-square sum is a fixed fraction of its interval length; if $|\theta|\le B_1\beta$, the normalized sums converge uniformly to integrals over the two intervals, and on the frequency torus both integrals vanish simultaneously only at $(\alpha,\eta,\theta/\beta)=(0,0,0)$. Compactness gives a positive lower bound away from the region, and in particular there are no other peaks.
+
+To control $\alpha$ on the finer scale $\beta$, also keep the four factors $j\in\{2,3,4,5\}$ (outside $I_\pm$ for small $\beta$). By \eqref{eq:modulus} they contribute at most $\Cs\prod_{j=2}^5\bigl(1+((\alpha+j\theta)/\beta)^2\bigr)^{-1/2}$. After the change of variables
+\[
+\alpha=\beta v,\qquad\eta=\sqrt\beta\,z,\qquad\theta=\beta^{3/2}w,
+\]
+the product of this bound and \eqref{eq:quadratic} is at most
+\begin{equation}\label{eq:majorant}
+\Cs(1+v^2)^{-2}e^{-\cs(z^2+w^2)} .
+\end{equation}
+(If $|v|\ge10\sqrt\beta|w|$ all four denominators are comparable to $(1+v^2)^{1/2}$; otherwise $|v|\le10|w|$ and the polynomial in $v$ is absorbed by half of the Gaussian decay in $w$.) The Jacobian of the change of variables is $\beta^3$. Extending the scaled characteristic function by zero outside the rescaled cube, \eqref{eq:cflimit}, \eqref{eq:majorant} and the exponentially small complement show that its $L^1$ distance to the limiting transform tends to zero; Fourier inversion gives \eqref{eq:LLT}, uniformly in the three target integers. Uniformity in $a$ and $\ell$ follows by applying the argument along every subsequence on which $\beta a$ converges.
+
+\emph{Step 3: exponential tilt.} For real $\lambda$ with $|\lambda|\le a_0/2$ let $\mathcal K_D(\lambda)=\log\E e^{\lambda D_{a,\ell}}$. The tilted measure multiplies the probability of each configuration by $\exp(\lambda D_{a,\ell}-\mathcal K_D(\lambda))$; under it, the geometric parameters $q^j$ for $j>a$ become $e^\lambda q^j\le e^{-a_0/2}$, and the others are unchanged. The interval bounds and the four small factors remain valid uniformly in $\lambda$, so every point probability under the tilted measure is at most $\Cs\beta^3$. Moreover $\mathcal K_D''(\lambda)=\sum_{a<j\le\ell}e^{\lambda-\beta j}/(1-e^{\lambda-\beta j})^2\le C_{1}/\beta$, so $\mathcal K_D(\lambda)\le\lambda\mu_D+C_{1}\lambda^2/(2\beta)$. Writing $d=t-\mu_D$,
+\[
+\P(N_\ell=k,\ D_{a,\ell}=t,\ W_\ell=s)\le\Cs\beta^3\exp\Bigl(-\lambda d+\frac{C_{1}\lambda^2}{2\beta}\Bigr).
+\]
+Choosing $\lambda=\beta d/C_{2}$ with $C_{2}$ large in terms of $C_{1},D_0,a_0$ (so that $|\lambda|\le a_0/2$) proves \eqref{eq:LLTbound}.
+\end{proof}
+
+\subsection{The exact reduction and the tails}
+Removing the $a$ ones and one copy of the largest part $\ell$ leaves independent multiplicities, so the memoryless property of geometric variables gives, for $a\ge1$ and $\ell>a$,
+\begin{multline}\label{eq:reduction}
+Q_\beta(O=a,\ L=\ell,\ R=r,\ C=c,\ S=n)\\
+=(1-q)q^{a+\ell}(q^{\ell+1};q)_\infty\;\P_{\beta,a,\ell}\bigl(N_\ell=\ell-r-a-1,\ D_{a,\ell}=a+c-1,\ W_\ell=n-a-\ell\bigr).
+\end{multline}
+Here $(1-q)q^a=Q_\beta(O=a)$; the factor $q^\ell$ is the probability that the part $\ell$ occurs, $(q^{\ell+1};q)_\infty$ is the probability that no larger part occurs, and $G_j$ is the multiplicity of $j$ for $2\le j<\ell$ and the multiplicity of $\ell$ minus one for $j=\ell$. The targets follow from $K=a+1+N_\ell$, $T_a=1+D_{a,\ell}$ (the forced part exceeds $a$), and $|\lambda|=a+\ell+W_\ell$.
+
+Fix $A>0$ and suppose $|\beta r|,|\beta c|\le A$; constants in this subsection may depend on $A$ but not on $r,c,n$. Put
+\[
+y=\beta r,\qquad z=\beta c,\qquad u_0(z)=\log(1+e^{-z}),\qquad a_*(z)=u_0(z)/\beta .
+\]
+Then $g(u_0(z))=z$ and $d(z):=-g'(u_0(z))=1+e^z$. Choose $a_0>0$ small and $a_1$ large with
+\[
+h(a_0)>A+2a_0,\qquad a_1-A>h(a_1)+1,
+\]
+and with $u_0([-A,A])$ strictly inside $(a_0,a_1)$.
+
+\emph{Discarded ranges.} The contribution of $O\notin[a_0/\beta,a_1/\beta]$, or of $O=0$, is exponentially small. If $0<O<a_0/\beta$ and $C=c$, then $T_{\lceil a_0/\beta\rceil}\le T_O=O+c\le(a_0+A)/\beta$, while the mean of $T_{\lceil a_0/\beta\rceil}$ is $h(a_0)/\beta+O(1)$; the exponential-moment argument of Lemma~\ref{lem:crank} gives probability $O(e^{-\cs/\beta})$. If $O>a_1/\beta$, use the upper tail of $T_{\lfloor a_1/\beta\rfloor}\ge T_O=O+c\ge(a_1-A)/\beta$. If $O=0$ and $C=c$, then $L=c\le A/\beta$, and $Q_\beta(L\le m)=(q^{m+1};q)_\infty\le\exp(-q^{m+1}/(1-q))$, which is $O(e^{-\cs/\beta})$ here. These bounds persist after intersecting with $\{S=n\}$. Similarly
+\begin{equation}\label{eq:Lsmall}
+Q_\beta\bigl(L<\ell_*(\beta)\bigr)\le\exp(-\cs\beta^{-1/4}),
+\end{equation}
+so only the range of Lemma~\ref{lem:LLT} matters.
+
+\emph{Centring.} Let $\mu_a^\infty=\sum_{j>a}(e^{\beta j}-1)^{-1}$. In the retained range, $\mu_a^\infty=\beta^{-1}h(\beta a)+O(1)$ and $0\le\mu_a^\infty-\mu_D=O(\beta^{-1/4})$, so $|a+c-1-\mu_D|\le D_0/\beta$ for some $D_0$ depending only on $A$, and
+\[
+a+c-1-\mu_D=\frac{z-g(\beta a)}\beta+O(\beta^{-1/4}).
+\]
+Since $|g'|\ge1$ and $g'$ is bounded on $[a_0,a_1]$, applying \eqref{eq:LLTbound} to \eqref{eq:reduction} gives
+\begin{equation}\label{eq:summand}
+Q_\beta(O=a,\ L=\ell,\ R=r,\ C=c,\ S=n)\le\Cs\beta^4q^\ell\exp\Bigl(-\cs\frac{q^\ell}\beta\Bigr)\exp\bigl(-\cs\beta(a-a_*(z))^2\bigr),
+\end{equation}
+where we used $(q^{\ell+1};q)_\infty\le\exp(-q^{\ell+1}/(1-q))$ and $\beta(\beta^{-1/4})^2\to0$.
+
+Summing \eqref{eq:summand} (a Gaussian sum of mesh $\sqrt\beta$ in $a$, and $\sum_\ell q^\ell e^{-\cs q^\ell/\beta}=O(1)$ in $\ell$) gives, for $\xi_0,x_0\ge1$ and uniformly for $|\beta r|,|\beta c|\le A$,
+\begin{align}
+\sum_{|\sqrt\beta(a-a_*(z))|>\xi_0}\ \sum_{\ell\ge\ell_*}Q_\beta(O=a,L=\ell,R=r,C=c,S=n)&\le\Cs\beta^{7/2}e^{-\cs\xi_0^2},\label{eq:tailA}\\
+\sum_a\ \sum_{|x_\ell|>x_0,\ \ell\ge\ell_*}Q_\beta(O=a,L=\ell,R=r,C=c,S=n)&\le\Cs\beta^{7/2}\bigl(e^{-x_0}+e^{-\cs e^{x_0}}\bigr),\label{eq:tailL}
+\end{align}
+with constants independent of $\xi_0,x_0$; the sums over $a$ run over $a_0\le\beta a\le a_1$. For \eqref{eq:tailL} compare $\sum_{|x_\ell|>x_0}q^\ell e^{-\cs q^\ell/\beta}$ with the integral of $e^{-x}e^{-\cs e^{-x}}$ in $x=\beta\ell-\log(1/\beta)$.
+
+\subsection{Evaluation of the limiting density}
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+First restrict to $|x_\ell|\le x_0$ and $|\xi_a|\le\xi_0$, where $\xi_a=\sqrt\beta(a-a_*(z))$. The centring estimates and Taylor's theorem give, uniformly in this range,
+\begin{gather*}
+\beta(\ell-r-a-1)-\log\tfrac1\beta=x_\ell-y-u_0(z)+o(1),\qquad\sqrt\beta(a+c-1-\mu_D)=d(z)\xi_a+o(1),\\
+\beta^{3/2}(n-a-\ell-\mu_W)=o(1).
+\end{gather*}
+For the last one, $\int_0^\infty x/(e^x-1)\,dx=\pi^2/6$ gives $\sum_{j\ge2}j/(e^{\beta j}-1)=\pi^2/(6\beta^2)+O(\beta^{-1})=n+O(\beta^{-1})$; the tail beyond $\ell$ is $O_{x_0}(\beta^{-1}\log(1/\beta))$, and $a+\ell=O(\beta^{-1}\log(1/\beta))$. Also, with $A_0(x)=e^{-x-e^{-x}}$,
+\[
+(1-q)q^{a+\ell}(q^{\ell+1};q)_\infty=\beta^2e^{-u_0(z)}A_0(x_\ell)\bigl(1+o(1)\bigr).
+\]
+Lemma~\ref{lem:LLT} therefore evaluates each summand of \eqref{eq:reduction} as
+\[
+\beta^5e^{-u_0(z)}A_0(x_\ell)\,g_2\bigl(x_\ell-y-u_0(z)\bigr)\,\varphi_{u_0(z)}\bigl(d(z)\xi_a,0\bigr)+o(\beta^5).
+\]
+There are $O_{x_0,\xi_0}(\beta^{-3/2})$ such terms, on grids of mesh $\beta$ in $x_\ell$ and $\sqrt\beta$ in $\xi_a$. Riemann summation, then \eqref{eq:tailA} and \eqref{eq:tailL} with $\xi_0,x_0\to\infty$, give
+\begin{equation}\label{eq:limitint}
+\beta^{-7/2}Q_\beta(R=r,\ C=c,\ S=n)=e^{-u_0(z)}\int_\R A_0(x)g_2\bigl(x-y-u_0(z)\bigr)dx\int_\R\varphi_{u_0(z)}\bigl(d(z)\xi,0\bigr)d\xi+o(1),
+\end{equation}
+uniformly for $y,z\in[-A,A]$ on their lattices; the discarded ranges are negligible by the exponential bounds.
+
+The second integral is a marginal normal density divided by $d(z)$:
+\[\int\varphi_u(d\xi,0)\,d\xi=\frac1{d\sqrt{2\pi\nu}}=\frac{\kappa_0}d.\] For the first, the substitution $t=e^{-x}$ gives
+\[
+\int_\R A_0(x)g_2(x-y-u)\,dx=\frac{2e^{2(y+u)}}{(1+e^{y+u})^3}.
+\]
+Since $e^{u_0(z)}=1+e^{-z}$ and $d(z)=1+e^z$, the right side of \eqref{eq:limitint} equals
+\[
+\kappa_0\,\frac{2e^{-y-z}}{(1+e^{-y}+e^{-z})^3}=\kappa_0f(y,z).
+\]
+Finally $Q_\beta(S=n)\sim\kappa_0\beta^{3/2}$ by \eqref{eq:norm}, and conditioning on $S=n$ gives $\P_n(R=r,C=c)=\beta^2f(y,z)+o(\beta^2)$, which is \eqref{eq:joint}. For fixed $r,c$, $f(0,0)=2/27$ and $\beta^2=\pi^2/(6n)$ give \eqref{eq:joint-fixed}.
+\end{proof}
+
+\section{Shifted diagonals and conditional laws}\label{sec:diagonal}
+
+To sum the joint local estimate along a shifted diagonal we need a tail bound on the scale $1/\beta$, uniform in the shift. We first prove a point-probability bound that does not depend on the number of ones.
+
+\subsection{A point-probability bound uniform in the number of ones}
+Use the independent geometric variables $G_j$ of Section~\ref{sec:local}, now for every integer $a\ge1$ with no restriction on $\beta a$. Put
+\[
+b_j(a)=1+\1\{j>a\},\qquad E_{a,\ell}=\sum_{j=2}^\ell b_j(a)G_j,\qquad W_\ell=\sum_{j=2}^\ell jG_j ;
+\]
+thus $E_{a,\ell}=N_\ell+D_{a,\ell}$, with $D_{a,\ell}=0$ when $a\ge\ell$.
+
+\begin{lemma}\label{lem:uniform}
+There is an absolute constant $C_{3}$ such that for all small $\beta>0$, every $a\ge1$ and every $\ell\ge\ell_*(\beta)$,
+\begin{equation}\label{eq:uniform}
+\sup_{u,v\in\Z}\P(E_{a,\ell}=u,\ W_\ell=v)\le C_{3}\beta^{5/2}.
+\end{equation}
+The same bound holds for the pair $\bigl(\sum_{j\ge2}G_j,\ \sum_{j\ge2}jG_j\bigr)$.
+\end{lemma}
+
+\begin{proof}
+The characteristic function of the pair is $\Psi(\alpha,\theta)=\prod_{j=2}^\ell(1-q^j)/(1-q^je^{i(b_j(a)\alpha+j\theta)})$, and it suffices to show $\int_{[-\pi,\pi]^2}|\Psi|\le\Cs\beta^{5/2}$. The interval $[\beta^{-1},2\beta^{-1}]\cap\Z$ lies in $[2,\ell]$ for small $\beta$; splitting it at $a$ leaves a run $I$ of at least $(3\beta)^{-1}$ consecutive integers on which $b_j(a)$ equals a constant $b\in\{1,2\}$. By \eqref{eq:modulus} the factors with $j\in I$ contribute at most
+\begin{equation}\label{eq:runbound}
+\exp\Bigl(-\cs\sum_{j\in I}\sin^2\frac{b\alpha+j\theta}2\Bigr),
+\end{equation}
+with constants uniform in the position of $I$ and in $b$. For a large fixed $B_1$ the sine-square sum is at least $\cs/\beta$ whenever $B_1\beta\le|\theta|\le\pi$, since a consecutive exponential sum has modulus at most $1/|\sin(\theta/2)|$ while $|I|\ge(3\beta)^{-1}$. For $|\theta|\le B_1\beta$, Riemann sums over $\beta I\subset[1,2]$ apply uniformly, and the limiting integral vanishes only if $\theta=0$ and $b\alpha\in2\pi\Z$. Hence, outside the neighbourhoods $|\alpha-\alpha_0|\le\delta$, $|\theta|\le\delta\beta$ with $b\alpha_0\in2\pi\Z$ (one neighbourhood if $b=1$, two if $b=2$, namely $\alpha_0=0,\pi$), \eqref{eq:runbound} is $O(e^{-\cs/\beta})$.
+
+Within a neighbourhood write $\alpha=\alpha_0+\tau$. The quadratic bound for the sine gives
+\[
+\prod_{j\in I}\Bigl|\frac{1-q^j}{1-q^je^{i(b\alpha+j\theta)}}\Bigr|\le\exp\Bigl[-\cs\Bigl(\frac{\tau^2}\beta+\frac{\theta^2}{\beta^3}\Bigr)\Bigr];
+\]
+the form is uniformly positive definite because $\int_{\beta I}(b\tau+x\theta/\beta)^2dx$ vanishes only for $\tau=\theta=0$, and the possible intervals $\beta I$ form a compact family. Keep also the four factors $j\in\{2,3,4,5\}$ (outside $I$ for small $\beta$); each is at most $\Cs\bigl(1+((b_j(a)\tau+j\theta)/\beta)^2\bigr)^{-1/2}$. At $\alpha_0=0$ this is \eqref{eq:modulus}; at $\alpha_0=\pi$ it is the same when $b_j(a)=2$, and when $b_j(a)=1$ the factor is $O(\beta)$, which satisfies the same bound in the neighbourhood after enlarging $\Cs$. With $\tau=\beta z$ and $\theta=\beta^{3/2}w$, the product is at most $\Cs(1+z^2)^{-2}e^{-\cs w^2}$ (as in \eqref{eq:majorant}), which is integrable; the Jacobian is $\beta^{5/2}$. Summing over the at most two neighbourhoods and the exponentially small complement proves \eqref{eq:uniform}. (No statement about the lattice spanned by the steps is needed for this upper bound.) For the infinite sums take $a=\ell$ and let $\ell\to\infty$: $\sum_{j\ge2}jG_j$ is almost surely finite, so both truncated sums eventually stabilize, and point probabilities converge.
+\end{proof}
+
+\begin{lemma}\label{lem:diagpoint}
+There are absolute constants $C_{4},c_{4}>0$ such that for all large $n$, every set $\mathcal A\subseteq\{1,2,\dots\}$ and every integer $k$,
+\begin{equation}\label{eq:diagpoint}
+\P_n(R-C=k,\ O\in\mathcal A)\le C_{4}\beta\,Q_\beta(O\in\mathcal A)+C_{4}\beta^{-3/2}e^{-c_{4}\beta^{-1/4}},
+\end{equation}
+and, uniformly in $k$,
+\begin{equation}\label{eq:diagzero}
+\P_n(R-C=k,\ O=0)\le C_{4}\beta^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $a\ge1$ and $\ell\ge2$ and let $\delta_{a,\ell}=\1\{\ell>a\}$. Removing the ones and one copy of the largest part gives
+\begin{multline}\label{eq:diffreduction}
+Q_\beta(O=a,\ L=\ell,\ R-C=k,\ S=n)\\
+=(1-q)q^{a+\ell}(q^{\ell+1};q)_\infty\,\P\bigl(E_{a,\ell}=\ell-1-\delta_{a,\ell}-k,\ W_\ell=n-a-\ell\bigr).
+\end{multline}
+Indeed $K=a+1+N_\ell$ and $T_a=\delta_{a,\ell}+D_{a,\ell}$, and $R-C=L-K-T_a+a$; this also covers $a\ge\ell$. Apply Lemma~\ref{lem:uniform} and sum over $a\in\mathcal A$ and $\ell\ge\ell_*(\beta)$. Since $q^\ell(q^{\ell+1};q)_\infty=Q_\beta(L=\ell)$ sums to at most $1$, and $(1-q)\sum_{a\in\mathcal A}q^a=Q_\beta(O\in\mathcal A)$, the result is at most $\Cs\beta^{5/2}Q_\beta(O\in\mathcal A)$. The event $L<\ell_*(\beta)$ (which includes partitions consisting only of ones) has probability at most $e^{-\cs\beta^{-1/4}}$ by \eqref{eq:Lsmall}. Dividing by $Q_\beta(S=n)\asymp\beta^{3/2}$ gives \eqref{eq:diagpoint}.
+
+If $O=0$, the definition of the crank gives $R-C=-K$. Since the multiplicity of $1$ is independent of the others,
+\[
+Q_\beta(R-C=k,\ O=0,\ S=n)=(1-q)\,\P\Bigl(\sum_{j\ge2}G_j=-k,\ \sum_{j\ge2}jG_j=n\Bigr),
+\]
+and the infinite-sum part of Lemma~\ref{lem:uniform} with conditioning on $S=n$ gives \eqref{eq:diagzero}. (For $k=0$ this contribution is exactly zero when $n>0$.)
+\end{proof}
+
+\subsection{Tails along shifted diagonals}
+\begin{proposition}\label{prop:tails}
+There is an absolute constant $C_{5}$ such that for every $A>1$,
+\begin{equation}\label{eq:tails}
+\limsup_{n\to\infty}\ \sup_{k\in\Z}\ \frac{\P_n(R-C=k,\ |\beta C|>A)}\beta\le\frac{C_{5}}{1+e^{A-1}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $\varepsilon_A=\log(1+e^{1-A})$ and $M_A=\log(1+e^{A-1})$, so that $g(\varepsilon_A)=A-1$ and $g(M_A)=1-A$. The exponential concentration bound in the proof of Lemma~\ref{lem:crank}, a union bound and conditioning give
+\[
+\P_n\bigl(\varepsilon_A\le\beta O\le M_A,\ |\beta C-g(\beta O)|>1\bigr)\le C_{A}\beta^{-5/2}e^{-c_{A}/\beta}=o(\beta)
+\]
+for constants $C_{A},c_{A}$ ($A$ is fixed before $n\to\infty$). Since $g$ maps $[\varepsilon_A,M_A]$ onto $[1-A,A-1]$, if $|\beta C|>A$ then either $O=0$, or $O\notin[\varepsilon_A/\beta,M_A/\beta]$, or the event just displayed occurs. Apply Lemma~\ref{lem:diagpoint} to the positive integers outside $[\varepsilon_A/\beta,M_A/\beta]$, and \eqref{eq:diagzero} for $O=0$; all bounds are uniform in $k$. Since $O$ is geometric under $Q_\beta$,
+\[
+\lim_{\beta\downarrow0}Q_\beta\bigl(O\ge1,\ O\notin[\varepsilon_A/\beta,M_A/\beta]\bigr)=1-e^{-\varepsilon_A}+e^{-M_A}=\frac2{1+e^{A-1}} .
+\]
+Dividing by $\beta$ and taking the upper limit proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diff}]
+Fix $A>1$ and $B>0$ and put $t=\beta k$. For $|t|\le B$ and $|\beta c|\le A$, both arguments of $J_n(c+k,c)$ lie in a fixed compact set of scaled values, so Theorem~\ref{thm:joint} and a Riemann sum give
+\[
+\frac1{\beta p(n)}\sum_{|\beta c|\le A}J_n(c+k,c)=\int_{-A}^Af(x+t,x)\,dx+o(1),
+\]
+uniformly for $|\beta k|\le B$ (there are $O_A(\beta^{-1})$ terms, each with error $o(\beta^2)p(n)$). Proposition~\ref{prop:tails} controls the omitted terms uniformly in $k$, and the integral tails tend to zero uniformly for $|t|\le B$ since the integrand is $O_B(e^{-2x})$ as $x\to+\infty$ and $O_B(e^x)$ as $x\to-\infty$. Let $n\to\infty$ and then $A\to\infty$. Finally, the substitution $u=e^{-x}$ gives
+\[
+\int_\R f(x+t,x)\,dx=2e^{-t}\int_0^\infty\frac u{(1+(1+e^{-t})u)^3}\,du=\frac{e^{-t}}{(1+e^{-t})^2},
+\]
+which proves \eqref{eq:diff}; continuity at $t=0$ gives \eqref{eq:diff-fixed}.
+\end{proof}
+
+\subsection{Conditional distributions}
+\begin{proof}[Proof of Corollary~\ref{cor:cond}]
+Fix $B>0$ and write $t=\beta k$. The limit in \eqref{eq:diff} has a positive minimum on $[-B,B]$, so $\Delta_n(k)>0$ for all large $n$, uniformly for $|\beta k|\le B$. We first show
+\begin{equation}\label{eq:unnorm}
+\sup_{\substack{k\in\Z\\|\beta k|\le B}}\ \sup_{x\in\R}\Bigl|\frac{\P_n(R-C=k,\ \beta C\le x)}\beta-\int_{-\infty}^xf(u+\beta k,u)\,du\Bigr|\longrightarrow0 .
+\end{equation}
+Fix $A>1$. For $x\in[-A,A]$, Theorem~\ref{thm:joint} and a Riemann sum give
+\[
+\frac1{\beta p(n)}\sum_{-A\le\beta c\le x}J_n(c+k,c)=\int_{-A}^xf(u+t,u)\,du+o(1)
+\]
+uniformly in $|\beta k|\le B$ and $x\in[-A,A]$ (uniformity in the endpoint follows from uniform continuity of the integrand on the compact set involved). Proposition~\ref{prop:tails} bounds the omitted left tail uniformly in $k$, and the corresponding integral tail tends to zero. For $x<-A$, both quantities in \eqref{eq:unnorm} are bounded by their left tails; for $x>A$, compare the complements with the total masses using Theorem~\ref{thm:diff} and the right-tail bounds. Letting $n\to\infty$ and then $A\to\infty$ proves \eqref{eq:unnorm}.
+
+Direct integration gives
+\[
+\int_{-\infty}^xf(u+t,u)\,du=\frac{e^{-t}}{(1+e^{-t})^2}\,\Lambda_t(x).
+\]
+Dividing the probability by $\P_n(R-C=k)$ and the integral by $e^{-t}/(1+e^{-t})^2$ is justified uniformly by \eqref{eq:unnorm} and Theorem~\ref{thm:diff}, since the normalized denominators are bounded away from zero for $|\beta k|\le B$. This proves \eqref{eq:cond}, and continuity in $t$ gives the statement for sequences with $\beta k_n\to t$. The limiting density on a shifted diagonal is $\Lambda_t'(x)=2(1+e^{-t})^2e^x/(e^x+1+e^{-t})^3$. At $t=0$, $1-\Lambda_0(0)=1-(2/3)^2=4/9$.
+\end{proof}
+
+\section{Computer checks}\label{sec:verification}
+The proofs above are complete. As a safeguard, the repository
+\begin{center}
+\url{https://github.com/ramanujamath/rank-crank-joint-local-limit}
+\end{center}
+contains short Python programs that check the exact and closed-form statements and compare the theorems with exact counts:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item the definitions of rank and crank against Dyson's and Andrews--Garvan's generating functions for $n\le30$; the marked product \eqref{eq:marked}; and the reductions \eqref{eq:reduction} and \eqref{eq:diffreduction}, as bijections with vectors of nonnegative integers, for $n\le22$;
+\item every closed-form limit in the paper (the integrals behind $F$, $f$, $\Lambda_t$, $\kappa_0f$, $\Sigma(u)$, the moments and sign probabilities, $4/9$, and \eqref{eq:modulus}) by numerical quadrature;
+\item \eqref{eq:norm} with exact values of $p(n)$ up to $n=20000$, the $q$-gamma formula in Step~1 of Lemma~\ref{lem:LLT}, the Riemann-sum limits, and the limit in Lemma~\ref{lem:transfer};
+\item exact values of $J_n(r,c)$ for $n\le300$, computed by a dynamic program based on \eqref{eq:reduction}; every quantity in Theorems~\ref{thm:joint} and~\ref{thm:diff} and Corollaries~\ref{cor:moments} and~\ref{cor:cond} moves towards its limit as $n$ grows (Table~\ref{tab:exact}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Exact counts compared with the limits. Columns: $J_n(0,0)$ and $\Delta_n(0)$ divided by their asymptotic values; the largest error in \eqref{eq:joint} for $A=2$; $\Corr_n(R,C)$ (limit $1/2$); $\P_n(RC>0)$ (limit $2/3$); and the proportion of partitions with $R=C>0$ among those with $R=C$ (limit $4/9$).}\label{tab:exact}
+\begin{tabular}{rcccccc}
+\toprule
+$n$ & $J_n(0,0)$ ratio & $\Delta_n(0)$ ratio & error in \eqref{eq:joint} & $\Corr_n$ & $\P_n(RC>0)$ & $R=C>0$\\
+\midrule
+50 & 0.942 & 1.001 & 0.068 & 0.601 & 0.641 & 0.333\\
+100 & 0.959 & 1.001 & 0.043 & 0.564 & 0.647 & 0.369\\
+200 & 0.970 & 1.003 & 0.020 & 0.539 & 0.652 & 0.394\\
+300 & 0.975 & 1.005 & 0.009 & 0.529 & 0.655 & 0.405\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{AndrewsGarvan}
+G.~E.~Andrews and F.~G.~Garvan, \emph{Dyson's crank of a partition}, Bull. Amer. Math. Soc. (N.S.) \textbf{18} (1988), 167--171.
+
+\bibitem{BringmannDousse}
+K.~Bringmann and J.~Dousse, \emph{On Dyson's crank conjecture and the uniform asymptotic behavior of certain inverse theta functions}, Trans. Amer. Math. Soc. \textbf{368} (2016), 3141--3155. \url{https://doi.org/10.1090/tran/6409}
+
+\bibitem{BMR}
+K.~Bringmann, K.~Mahlburg and R.~C.~Rhoades, \emph{Asymptotics for rank and crank moments}, Bull. Lond. Math. Soc. \textbf{43} (2011), 661--672. \url{https://doi.org/10.1112/blms/bdq129}
+
+\bibitem{CJZ}
+W.~Y.~C.~Chen, K.~Q.~Ji and W.~J.~T.~Zang, \emph{Nearly equal distributions of the rank and the crank of partitions}, in: Analytic Number Theory, Modular Forms and $q$-Hypergeometric Series, Springer Proc. Math. Stat. \textbf{221}, Springer, Cham, 2017, 157--177. \url{https://doi.org/10.1007/978-3-319-68376-8_11}
+
+\bibitem{DJR}
+P.~Diaconis, S.~Janson and R.~C.~Rhoades, \emph{Note on a partition limit theorem for rank and crank}, Bull. Lond. Math. Soc. \textbf{45} (2013), 551--553. \url{https://doi.org/10.1112/blms/bds121}
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \S5.15 (polygamma functions) and \S5.18 ($q$-gamma and $q$-beta functions), \url{https://dlmf.nist.gov/5.18}.
+
+\bibitem{DousseMertens}
+J.~Dousse and M.~H.~Mertens, \emph{Asymptotic formulae for partition ranks}, Acta Arith. \textbf{168} (2015), 83--100. \url{https://doi.org/10.4064/aa168-1-5}
+
+\bibitem{Fristedt}
+B.~Fristedt, \emph{The structure of random partitions of large integers}, Trans. Amer. Math. Soc. \textbf{337} (1993), 703--735. \url{https://doi.org/10.1090/S0002-9947-1993-1094553-1}
+
+\bibitem{GKW}
+P.~J.~Grabner, A.~Knopfmacher and S.~Wagner, \emph{A general asymptotic scheme for the analysis of partition statistics}, Combin. Probab. Comput. \textbf{23} (2014), 1057--1086. \url{https://doi.org/10.1017/S0963548314000418}
+
+\bibitem{Szekeres}
+G.~Szekeres, \emph{Asymptotic distribution of partitions by number and size of parts}, in: Number Theory, Vol.~I (Budapest, 1987), Colloq. Math. Soc. J\'anos Bolyai \textbf{51}, North-Holland, Amsterdam, 1990, 527--538.
+
+\bibitem{Zhou}
+N.~H.~Zhou, \emph{On the distribution of rank and crank statistics for integer partitions}, Res. Number Theory \textbf{5} (2019), Article~18. \url{https://doi.org/10.1007/s40993-019-0156-z}
+
+\end{thebibliography}
+
+\section*{Declarations}
+\noindent\textbf{Funding.} This research received no external funding.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Data and code availability.} No external datasets were used. The verification code and its recorded output are in the repository cited in Section~\ref{sec:verification}.
+
+\noindent\textbf{AI assistance.} The author used ChatGPT (OpenAI) to assist with mathematical development, literature review and manuscript preparation, and Claude (Anthropic) to revise the exposition, audit the arguments and write the verification programs. The author is responsible for the content of the article.
+
+\end{document}
